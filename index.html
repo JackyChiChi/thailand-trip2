@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泰國旅遊行程表</title>
+<meta name="claude:search" content="一份 13 天泰國自由行的每日行程頁，依日期列出曼谷、普吉島與清邁的住宿、上午下午行程、餐食與備註，行程項目以彩色標籤區分交通、海島、水上活動、寺廟、餐食等類別。頁首有整趟旅程的城市色帶可點選跳到當天，下方附皮皮島一日遊三個方案的比較表與路線地圖，以及飯店設施與 Spa 費用表。類似旅遊手帳或行程總表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1719);--ink:light-dark(#1a2427,#e6eef0);--mute:light-dark(#5b6a6f,#9fb0b5);--line:light-dark(#e2e8ea,#24333a);--soft:light-dark(#f1f6f7,#16242a);--sea:#0d3b45;--sun:#f6a623;--link:light-dark(#0b63c9,#7fb6ff);
+--bkk:#e5604c;--hkt:#22b8a8;--cnx:#86b94a;--home:#9aa5a9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--sun);outline-offset:2px;border-radius:4px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--sea);color:#fff}
+header h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 10px;font-weight:900;letter-spacing:.02em}
+header p{margin:0;color:#cfe3e6;font-size:17px}
+.strip{display:grid;grid-template-columns:repeat(13,minmax(58px,1fr));gap:4px;margin-top:28px;min-width:780px}
+.strip a{display:flex;flex-direction:column;gap:2px;padding:10px 8px 12px;border-radius:10px;color:#0d2a30;text-decoration:none;min-height:118px;transition:transform .15s}
+.strip a:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.strip a{transition:none}.strip a:hover{transform:none}}
+.strip b{font-size:20px;line-height:1.1}
+.strip small{font-size:13px;opacity:.85}
+.strip span{font-size:13px;line-height:1.3;margin-top:auto;font-weight:500}
+.bkk{background:var(--bkk)}.hkt{background:var(--hkt)}.cnx{background:var(--cnx)}.home{background:var(--home)}
+.scroll{overflow-x:auto;padding-bottom:6px}
+.cities{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:#cfe3e6}
+.cities i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend{background:var(--soft);border-bottom:1px solid var(--line)}
+.legend .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;align-items:center}
+.legend strong{margin-right:4px}
+.dot{font-size:1.05em;line-height:1}
+.legend em{font-style:normal;color:var(--mute);font-size:13px}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 24px}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0}
+.when b{display:block;font-size:44px;line-height:1;font-weight:900}
+.when small{display:block;color:var(--mute);margin:6px 0 10px;font-size:15px}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#0d2a30}
+.day h3{font-size:24px;line-height:1.25;margin:0 0 4px}
+.stay{color:var(--mute);font-size:15px;margin:0 0 14px;display:flex;gap:6px;align-items:flex-start}
+.stay svg{flex:none;margin-top:4px}
+.rows{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px 16px;margin:0}
+.rows dt{font-weight:700;color:var(--mute);font-size:15px;padding-top:1px}
+.rows dd{margin:0}
+.rows ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rows li{display:grid;grid-template-columns:1.1em minmax(0,1fr);gap:4px}
+.rows li.plain{display:block}
+.tag{font-weight:700}
+.free{color:var(--mute);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--sea);color:#fff;font-weight:700}
+tbody th{color:var(--mute);font-weight:700;white-space:nowrap}
+.cat td:first-child{font-weight:700}
+.grp td{background:var(--soft);font-weight:700}
+figure{margin:28px 0 0}
+figure img{width:100%;height:auto;border-radius:12px;display:block}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.spots{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+footer{background:var(--sea);color:#cfe3e6;font-size:14px}
+@media(max-width:700px){
+ .day{grid-template-columns:minmax(0,1fr);gap:10px}
+ .when{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+ .when b{font-size:34px}.when small{margin:0}
+ .rows{grid-template-columns:4.6em minmax(0,1fr);gap:8px 10px}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack th{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l]),.stack tbody th:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>泰國旅遊行程表</h1>
+  <p>2027/1/30（六）– 2/11（四）・13 天・曼谷 → 普吉島 → 清邁 → 曼谷</p>
+  <div class="scroll"><nav class="strip" id="strip" aria-label="每日行程"></nav></div>
+  <div class="cities"><span><i class="bkk"></i>曼谷</span><span><i class="hkt"></i>普吉島</span><span><i class="cnx"></i>清邁</span><span><i class="home"></i>回台灣</span></div>
+ </div>
+</header>
+<div class="legend band" style="padding-block:14px">
+ <div class="wrap" id="legend"><strong>標籤</strong></div>
+</div>
+<main>
+ <section class="band"><div class="wrap" id="days"></div></section>
+ <section class="band" id="phiphi" style="background:var(--soft)">
+  <div class="wrap">
+   <h2>皮皮島一日遊：三選一，還沒決定</h2>
+   <p class="lead">2/3 的 Klook 行程有三條路線。顏色和地圖上的航線一致。</p>
+   <div class="scroll"><table class="stack" id="phiTable"></table></div>
+   <figure><img src="map.webp" alt="普吉島到皮皮島三條路線地圖：紅線 A 經蛋島，藍線 B 經猴子海灘，綠線 C 經竹子島" width="1600" height="711"><figcaption>三條路線地圖（紅＝A、藍＝B、綠＝C）。停靠順序與航線為示意，Klook 頁面未列出確切行程。</figcaption></figure>
+   <div class="spots" id="spots"><strong>景點地圖：</strong></div>
+   <p class="note"><a href="https://www.klook.com/zh-TW/activity/6556-phi-phi-island-snorkeling-day-trip-phuket/">Klook 皮皮島一日遊頁面</a></p>
+  </div>
+ </section>
+ <section class="band" id="hotel">
+  <div class="wrap">
+   <h2>2/5 飯店 Chill 日：免費設施先用，付費再挑</h2>
+   <p class="lead">Thavorn Beach Village Resort &amp; Spa 的設施與費用（泰銖）。價格為行前查詢參考，以飯店現場或官網為準；房客 Spa 9 折請於預約時告知房號。</p>
+   <div class="scroll"><table class="stack" id="hotelTable"></table></div>
+  </div>
+ </section>
+</main>
+<footer class="band" style="padding-block:24px"><div class="wrap">由 Excel 行程表「2027 泰國旅遊行程表 (曼谷・普吉島・清邁)」轉成網頁。</div></footer>
+<script>
+{
+const D={"days": [{"id": "d1-30", "date": "1/30", "dow": "六", "region": null, "regionLink": null, "hotel": "曼谷 西鐵城酒店克魯姆曼谷席隆 (Nishitetsu Hotel Croom Bangkok Silom)", "hotelLink": "https://www.google.com/maps/search/?api=1&query=Nishitetsu+Hotel+Croom+Bangkok+Silom", "city": "bkk", "rows": [["夜晚", "CI837 22:30 > 01:35", null]]}, {"id": "d1-31", "date": "1/31", "dow": "日", "region": "曼谷", "regionLink": null, "hotel": "曼谷 西鐵城酒店克魯姆曼谷席隆 (Nishitetsu Hotel Croom Bangkok Silom)", "hotelLink": "https://www.google.com/maps/search/?api=1&query=Nishitetsu+Hotel+Croom+Bangkok+Silom", "city": "bkk", "rows": []}, {"id": "d2-1", "date": "2/1", "dow": "一", "region": null, "regionLink": null, "hotel": "普吉島 Baan Laimai Beach Resort & Spa", "hotelLink": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ6TQCfLs6UDARf7UeLbYwbt8", "city": "hkt", "rows": [["上午", "預約機場接送\n曼谷-普吉島", null]]}, {"id": "d2-2", "date": "2/2", "dow": "二", "region": "攀牙灣", "regionLink": "https://www.klook.com/zh-TW/activity/3227-james-bond-day-tour-big-boat-longtail-speedboat/?aid=123&utm_medium=affiliate-alwayson&utm_source=non-network&utm_campaign=123&utm_term=", "hotel": "普吉島 Baan Laimai Beach Resort & Spa", "hotelLink": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ6TQCfLs6UDARf7UeLbYwbt8", "city": "hkt", "rows": [["上午", "●【交通】飯店接送／集合（時間依所選方案確認）\n●【乘船】約 06:45 出發前往攀牙灣\n●【自然】約 11:30 帕納克島海蝕洞、隱藏潟湖\n●【登島】約 12:30 007 島 Khao Phing Kan", null], ["午餐", "●【餐食】約 13:30 船上泰式自助午餐（含素食選擇）", null], ["下午", "●【獨木舟】約 14:10 宏島 Hong Island 洞穴與潟湖（船伕代划）\n●【戲水】約 14:40 Kaya Beach 海邊活動\n●【返程】約 16:30 返航送回飯店（依天候、交通調整）", null]]}, {"id": "d2-3", "date": "2/3", "dow": "三", "region": "皮皮島", "regionLink": "https://www.klook.com/zh-TW/activity/6556-phi-phi-island-snorkeling-day-trip-phuket/", "hotel": "普吉島 Baan Laimai Beach Resort & Spa", "hotelLink": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ6TQCfLs6UDARf7UeLbYwbt8", "city": "hkt", "rows": [["上午", "【方案未定｜三選一】\n◆A 皮皮島・瑪雅灣・猴子海灘・蛋島（高級雙體快艇）\n◆B 皮皮島、瑪雅灣 & 猴子沙灘（普通快艇）\n◆C 皮皮島 & 瑪雅灣 & 竹子島（普通快艇）\n→ 三個方案比較見下方「皮皮島方案比較」", "#phiphi"], ["下午", "行程時長約 8–10 小時", null]]}, {"id": "d2-4", "date": "2/4", "dow": "四", "region": null, "regionLink": null, "hotel": "普吉島塔沃恩海灘渡假村及水療中心 (Thavorn Beach Village Resort & Spa Phuket)", "hotelLink": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJFc8HLlE6UDARekxyWZ8AwIs", "city": "hkt", "rows": [["備註", "Baan Laimai Beach Resort & Spa 地圖", "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ6TQCfLs6UDARf7UeLbYwbt8"]]}, {"id": "d2-5", "date": "2/5", "dow": "五", "region": "飯店 Chill 日（Thavorn Beach Village）", "regionLink": null, "hotel": "普吉島塔沃恩海灘渡假村及水療中心 (Thavorn Beach Village Resort & Spa Phuket)", "hotelLink": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJFc8HLlE6UDARekxyWZ8AwIs", "city": "hkt", "rows": [["上午", "●【餐食】睡到自然醒＋早餐（若未含早餐：加購約 550 泰銖／人）\n●【課程】免費每日課程：海灘瑜伽／泰拳／太極／水果雕刻（依當週課表，名額有限，入住時先向櫃檯登記）\n●【動物】海濱互動動物園：餵陸龜、兔子、迷你豬、鸚鵡（免費，每日 2 個開放時段）", null], ["午餐", "●【餐食】池畔酒吧或飯店餐廳（自費）", null], ["下午", "●【戲水】3,500㎡ 潟湖泳池＋私人海灘（免費）\n●【水上】獨木舟／SUP 約 300 泰銖／30 分鐘（自費）\n●【SPA】CHANN Wellness Spa：泰式按摩 60 分約 2,800–3,400 泰銖（房客通常 9 折，建議提前預約）", null], ["晚餐", "●【交通】搭免費接駁車到芭東海灘吃晚餐（先到先得，無法預約）", null], ["夜晚", "●【逛街】芭東海灘逛街，再搭接駁車回飯店（回程班次入住時先向櫃檯確認）", null], ["替代行程", "想更放鬆：晚餐留在飯店，不去芭東", null], ["備註", "活動與費用明細見「2月5日 飯店設施」工作表（價格為查詢參考，以現場為準）", "#hotel"]]}, {"id": "d2-6", "date": "2/6", "dow": "六", "region": null, "regionLink": null, "hotel": "清邁寧曼U飯店 (U Nimman Chiang Mai)", "hotelLink": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA7SL42E62jARIlkSgM1kXaY", "city": "cnx", "rows": [["上午", "普吉島-清邁", null], ["下午", "舊城區走走?", null], ["夜晚", "週六夜市", null]]}, {"id": "d2-7", "date": "2/7", "dow": "日", "region": "清萊一日遊", "regionLink": null, "hotel": "清邁寧曼U飯店 (U Nimman Chiang Mai)", "hotelLink": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA7SL42E62jARIlkSgM1kXaY", "city": "cnx", "rows": [["上午", "椰林市集（Coconut Market）", null], ["下午", "真心市集（Jing Jai Market）", null], ["夜晚", "週日夜市", null]]}, {"id": "d2-8", "date": "2/8", "dow": "一", "region": "清萊（藍白黑廟）", "regionLink": "https://www.klook.com/zh-TW/activity/80270-chiangrai-white-blue-black-temple-series-fullday-tour-from-chiangmai/", "hotel": "清邁寧曼U飯店 (U Nimman Chiang Mai)", "hotelLink": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA7SL42E62jARIlkSgM1kXaY", "city": "cnx", "rows": [["上午", "●【交通】清邁飯店接送出發（時間依 Klook 確認）\n●【溫泉】湄卡占溫泉（清萊溫泉）\n●【寺廟】清萊藍廟\n●【寺廟】白廟（龍坤藝術廟）", null], ["午餐", "●【餐食】白廟 香木庭園自助餐廳 自助餐（約 1 小時）", null], ["下午", "●【寺廟】黑廟 Baan Dam Museum\n●【返程】20:30 起回程（依交通、天候調整）", null], ["替代行程", "Klook 一日遊｜查看方案與照片", "https://www.klook.com/zh-TW/activity/80270-chiangrai-white-blue-black-temple-series-fullday-tour-from-chiangmai/"], ["備註", "菜單可能隨季節調整；行程可能視交通與天候調整（Klook 行程表）", null]]}, {"id": "d2-9", "date": "2/9", "dow": "二", "region": "清邁半日遊（雨豆樹＋黏黏瀑布）", "regionLink": "https://www.klook.com/zh-TW/activity/147181-chiang-mai-half-day-giant-rain-tree-sticky-waterfall-tour/", "hotel": "清邁寧曼U飯店 (U Nimman Chiang Mai)", "hotelLink": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA7SL42E62jARIlkSgM1kXaY", "city": "cnx", "rows": [["午餐", "●【餐食】12:30 出發前先用午餐", null], ["下午", "●【交通】12:30 飯店接送出發（下午場）\n●【自然】巨型雨豆樹 Giant Rain Tree\n●【自然】黏黏瀑布 Bua Tong Sticky Waterfall", null], ["替代行程", "Klook 半日遊｜查看方案與照片", "https://www.klook.com/zh-TW/activity/147181-chiang-mai-half-day-giant-rain-tree-sticky-waterfall-tour/"], ["備註", "黏黏瀑布可赤腳往上爬，建議穿可弄濕的衣服，帶毛巾和替換衣物", null]]}, {"id": "d2-10", "date": "2/10", "dow": "三", "region": "曼谷", "regionLink": null, "hotel": "曼谷", "hotelLink": null, "city": "bkk", "rows": [["上午", "清邁-曼谷", null]]}, {"id": "d2-11", "date": "2/11", "dow": "四", "region": "曼谷", "regionLink": null, "hotel": "台灣", "hotelLink": null, "city": "home", "rows": [["下午", "CI832 14:05 > 18:40", null]]}], "phi": [["項目", "路線 A", "路線 B", "路線 C"], ["路線名稱（Klook）", "皮皮島・瑪雅灣・猴子海灘・蛋島", "皮皮島、瑪雅灣 & 猴子沙灘", "皮皮島 & 瑪雅灣 & 竹子島"], ["地圖線條顏色", "紅", "藍", "綠"], ["船型", "高級雙體快艇", "普通快艇", "普通快艇"], ["停靠點", "瑪雅灣 → 猴子海灘 → 皮皮島 → 蛋島", "瑪雅灣 → 猴子海灘 → 皮皮島", "瑪雅灣 → 皮皮島 → 竹子島"], ["特色", "多一站蛋島（離普吉近）；雙體船較平穩", "站數最少、最單純", "多一站竹子島（白沙灘）"], ["接送選擇", "私人接送／共乘接送／無接送", "私人接送／共乘接送／無接送", "私人接送／共乘接送／無接送"], ["門票類型", "含／不含國家公園門票", "含／不含國家公園門票", "含／不含國家公園門票"], ["行程時長", "約 8–10 小時（Klook 頁面，未分方案）", "同左", "同左"], ["價格", "4501/2386/2326", "4380/2205/2205", "4743/2689"], ["我們的選擇", "", "", ""]], "spots": [["瑪雅灣 Maya Bay", "https://www.google.com/maps/search/?api=1&query=Maya+Bay+Phi+Phi"], ["猴子海灘 Monkey Beach", "https://www.google.com/maps/search/?api=1&query=Monkey+Beach+Phi+Phi"], ["皮皮島 Phi Phi Don", "https://www.google.com/maps/search/?api=1&query=Ton+Sai+Pier+Phi+Phi"], ["蛋島 Khai Island", "https://www.google.com/maps/search/?api=1&query=Koh+Khai+Nok"], ["竹子島 Bamboo Island", "https://www.google.com/maps/search/?api=1&query=Bamboo+Island+Phi+Phi"]], "hotel": [["免費設施", "私人海灘、3,500㎡ 潟湖泳池", "免費", "池畔酒吧與躺椅"], ["免費設施", "登山纜車 Hillside Cable Car", "免費", "連接平地區與山坡海景房區"], ["免費設施", "健身中心、沙灘排球／足球、水中排球", "免費", ""], ["免費設施", "往返芭東海灘接駁車", "免費", "每日定時班次；先到先得，無法預約"], ["免費設施", "海濱互動動物園", "免費", "每日約 2 個開放時段；陸龜、兔子、迷你豬、鸚鵡"], ["免費課程", "海灘瑜伽、泰拳入門、太極、水果雕刻、泰式料理示範", "免費", "依每日活動表輪流；名額有限，入住時向櫃檯確認課表並登記"], ["付費活動", "獨木舟 Kayak", "約 300／30 分鐘", "特定專案約 200"], ["付費活動", "立式划槳 SUP", "約 300／30 分鐘", "部分 1 小時方案約 599"], ["付費活動", "全包式水上裝備日租（雙人）", "約 2,000／天", "線上預訂優惠價（原價約 3,500）；含浮潛面罩等"], ["付費活動", "蠟染彩繪 Batik", "依品項", "手帕／帆布袋／T 恤，材料費以現場標示為準"], ["付費活動", "私人瑜伽／泰拳課", "約 800 起／人", "一對一或專門課程"], ["SPA 60 分", "足部／頭肩背按摩、去角質或敷體", "約 2,700–3,000", "房客通常 9 折，預約時告知房號"], ["SPA 60 分", "泰式傳統按摩", "約 2,800–3,400", ""], ["SPA 60 分", "臉部護理", "約 3,200–4,500", "Hydrating / Oxygenating Facial"], ["SPA 90 分", "CHANN 芳香按摩／草本融合按摩", "約 3,315–4,000", ""], ["SPA 套裝", "Journey of CHANN（2 小時）", "約 5,100／人", "磨砂＋招牌按摩＋臉部護理（原價 6,500）"], ["SPA 套裝", "CHANN Experience（3 小時）", "約 5,500–5,790／人；雙人約 10,535–11,090", "蒸汽浴＋磨砂＋按摩＋臉部護理"], ["SPA 套裝", "浪漫雙人水療（2.5 小時）", "約 9,690／2 人", "原價 12,200"], ["SPA 套裝", "Detox & Reset（3 小時）", "約 6,555–6,900／人", "瑜伽＋排毒按摩＋臉部與頭部護理"], ["其他", "加購自助早餐", "約 550／人", "成人兒童同價（若訂房未含早餐）"], ["其他", "機場接送（HKT）", "約 1,200／車（單程）", "最多 3 人，車程約 40 分鐘"]]};
+const CATS=[
+ {n:'交通',c:'#1F6FEB',t:['交通','乘船','返程']},
+ {n:'自然・海島',c:'#2E9E44',t:['自然','登島','動物']},
+ {n:'水上活動',c:'#0097A7',t:['戲水','獨木舟','水上']},
+ {n:'文化・寺廟',c:'#8E44AD',t:['寺廟']},
+ {n:'餐食',c:'#F08C00',t:['餐食']},
+ {n:'放鬆・體驗',c:'#D81B60',t:['SPA','溫泉','課程']},
+ {n:'逛街・市集',c:'#B8860B',t:['逛街']}];
+const ROUTE={A:'#E53935',B:'#1E88E5',C:'#43A047'};
+const CITY={bkk:'曼谷',hkt:'普吉島',cnx:'清邁',home:'回台灣'};
+const tagColor={};CATS.forEach(k=>k.t.forEach(t=>tagColor[t]=k.c));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^(https?:\/\/|#)/.test(u||'')?u:'';
+const link=(t,u)=>safe(u)?`<a href="${esc(u)}">${esc(t)}</a>`:esc(t);
+const $=id=>document.getElementById(id);
+
+$('legend').insertAdjacentHTML('beforeend',CATS.map(k=>`<span><span class="dot" style="color:${k.c}">●</span> ${esc(k.n)} <em>${esc(k.t.join('、'))}</em></span>`).join('')+
+ `<span>${Object.entries(ROUTE).map(([k,c])=>`<span class="dot" style="color:${c}">◆</span>${k}`).join(' ')} <em>皮皮島方案</em></span>`);
+
+$('strip').innerHTML=D.days.map(d=>`<a class="${d.city}" href="#${d.id}"><b>${esc(d.date)}</b><small>週${esc(d.dow)}</small><span>${esc(d.region||CITY[d.city])}</span></a>`).join('');
+
+function lines(text,url){
+ const ls=String(text).split('\n').map(s=>s.trim()).filter(Boolean);
+ return '<ul>'+ls.map((l,i)=>{
+  const last=i===ls.length-1;
+  let m=l.match(/^●【([^】]+)】(.*)$/);
+  if(m){const c=tagColor[m[1]]||'currentColor';return `<li><span class="dot" style="color:${c}">●</span><span><span class="tag">【${esc(m[1])}】</span>${esc(m[2])}</span></li>`}
+  m=l.match(/^◆([ABC])\s*(.*)$/);
+  if(m)return `<li><span class="dot" style="color:${ROUTE[m[1]]}">◆</span><span><b>${m[1]}</b> ${esc(m[2])}</span></li>`;
+  return `<li class="plain">${url&&(last||ls.length===1)?link(l,url):esc(l)}</li>`}).join('')+'</ul>';
+}
+const pin='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+$('days').innerHTML=D.days.map(d=>`<article class="day" id="${d.id}">
+ <div class="when"><b>${esc(d.date)}</b><small>週${esc(d.dow)}</small><span class="chip ${d.city}">${CITY[d.city]}</span></div>
+ <div>
+  <h3>${d.region?link(d.region,d.regionLink):esc(CITY[d.city])}</h3>
+  ${d.hotel?`<p class="stay">${pin}<span>住宿：${link(d.hotel,d.hotelLink)}</span></p>`:''}
+  ${d.rows.length?`<dl class="rows">${d.rows.map(([k,t,u])=>`<dt>${esc(k)}</dt><dd>${lines(t,u)}</dd>`).join('')}</dl>`:'<p class="free">自由活動，尚未安排</p>'}
+ </div></article>`).join('');
+
+const P=D.phi;
+$('phiTable').innerHTML=`<thead><tr>${P[0].map((h,i)=>`<th>${i?`<span class="dot" style="color:${ROUTE['ABC'[i-1]]}">◆</span> `:''}${esc(h)}</th>`).join('')}</tr></thead><tbody>${P.slice(1).map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('spots').insertAdjacentHTML('beforeend',D.spots.map(([n,u])=>link(n,u)).join(''));
+
+let prev='';
+$('hotelTable').innerHTML=`<thead><tr><th>類別</th><th>項目</th><th>費用（泰銖）</th><th>備註</th></tr></thead><tbody>${D.hotel.map(r=>{const g=r[0]!==prev;prev=r[0];return `<tr class="cat"><td>${g?esc(r[0]):''}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`}).join('')}</tbody>`;
+}
+</script>
+</body>
+</html>
